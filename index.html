@@ -1,0 +1,622 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-sans,system-ui,sans-serif);color:var(--color-text-primary);}
+.top-bar{background:var(--color-background-primary);border-bottom:2px solid #C4933F;padding:0 1.25rem;display:flex;align-items:center;justify-content:space-between;height:52px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;}
+.brand{display:flex;align-items:center;gap:10px;}
+.logo{width:30px;height:30px;border:1.5px solid #C4933F;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#C4933F;}
+.bn{font-size:12px;font-weight:500;color:var(--color-text-secondary);letter-spacing:.06em;text-transform:uppercase;}
+.bsub{font-size:11px;color:var(--color-text-tertiary);letter-spacing:.07em;text-transform:uppercase;}
+.mr{text-align:right;}.mn{font-size:12px;font-weight:500;}.mt{font-size:10px;color:#C4933F;letter-spacing:.06em;text-transform:uppercase;}
+.nav{background:var(--color-background-secondary);display:flex;overflow-x:auto;border-bottom:0.5px solid var(--color-border-tertiary);}
+.nt{padding:11px 14px;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;color:var(--color-text-tertiary);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;}
+.nt:hover{color:var(--color-text-secondary);}
+.nt.active{color:var(--color-text-primary);border-bottom-color:#C4933F;}
+.pg{display:none;padding:1.25rem;}.pg.active{display:block;}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.pt{font-size:20px;font-weight:500;line-height:1.2;}.ps{font-size:12px;color:var(--color-text-secondary);margin-top:3px;}
+.bdg{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;}
+.bs{background:var(--color-background-success);color:var(--color-text-success);}
+.bw{background:var(--color-background-warning);color:var(--color-text-warning);}
+.bd{background:var(--color-background-danger);color:var(--color-text-danger);}
+.bi{background:var(--color-background-info);color:var(--color-text-info);}
+.bn2{background:var(--color-background-secondary);color:var(--color-text-secondary);border:0.5px solid var(--color-border-tertiary);}
+.bg2{background:#FAF3E0;color:#854F0B;border:0.5px solid rgba(196,147,63,.3);}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1.25rem;margin-bottom:1.25rem;}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:.875rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.ct{font-size:13px;font-weight:500;}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.25rem;margin-bottom:1.25rem;}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:1rem;margin-bottom:1.25rem;}
+.four{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:1.25rem;}
+.met{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:1rem;position:relative;overflow:hidden;}
+.met::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:#C4933F;}
+.ml{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:5px;}
+.mv{font-size:24px;font-weight:500;line-height:1;font-family:var(--font-mono);}
+.md{font-size:11px;color:var(--color-text-tertiary);margin-top:3px;}
+.md.up{color:var(--color-text-success);}.md.dn{color:var(--color-text-danger);}
+.tbl{width:100%;border-collapse:collapse;}
+.tbl th{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);padding:8px 10px;text-align:left;border-bottom:0.5px solid var(--color-border-secondary);background:var(--color-background-secondary);}
+.tbl td{font-size:12px;padding:9px 10px;border-bottom:0.5px solid var(--color-border-tertiary);vertical-align:top;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:var(--color-background-secondary);}
+.blk{border-left:2px solid #C4933F;padding:9px 12px;margin-bottom:9px;background:var(--color-background-secondary);border-radius:0 var(--border-radius-md) var(--border-radius-md) 0;}
+.bt2{font-size:12px;font-weight:500;margin-bottom:3px;}
+.bb{font-size:11px;color:var(--color-text-secondary);line-height:1.6;}
+.sec{font-size:10px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#854F0B;margin-bottom:8px;margin-top:16px;padding-bottom:3px;border-bottom:0.5px solid rgba(196,147,63,.3);}
+.sec:first-child{margin-top:0;}
+.fld{display:flex;gap:12px;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);}
+.fld:last-child{border-bottom:none;}
+.fl{font-size:10px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--color-text-secondary);width:155px;flex-shrink:0;padding-top:2px;}
+.fv{font-size:12px;flex:1;line-height:1.5;}
+.alrt{border-radius:var(--border-radius-md);padding:10px 14px;margin-bottom:1.25rem;display:flex;gap:10px;align-items:flex-start;}
+.abar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0;}
+.ac{flex:1;}.at{font-size:12px;font-weight:500;margin-bottom:2px;}.ad{font-size:11px;line-height:1.5;}
+.ai{background:var(--color-background-info);}.ai .abar{background:var(--color-text-info);}.ai .at,.ai .ad{color:var(--color-text-info);}
+.as2{background:var(--color-background-success);}.as2 .abar{background:var(--color-text-success);}.as2 .at,.as2 .ad{color:var(--color-text-success);}
+.aw{background:var(--color-background-warning);}.aw .abar{background:var(--color-text-warning);}.aw .at,.aw .ad{color:var(--color-text-warning);}
+.pbw{width:100%;background:var(--color-border-tertiary);border-radius:3px;height:5px;overflow:hidden;}
+.pb{height:5px;border-radius:3px;}.pbg{background:var(--color-text-success);}.pba{background:var(--color-text-warning);}.pbr{background:var(--color-text-danger);}
+.finding-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:12px;margin-bottom:10px;border-left:4px solid;}
+.fc-open{border-left-color:var(--color-text-danger);}
+.fc-progress{border-left-color:var(--color-text-warning);}
+.fc-closed{border-left-color:var(--color-text-success);}
+.fc-ref{font-size:10px;color:var(--color-text-secondary);font-family:var(--font-mono);margin-bottom:3px;}
+.fc-title{font-size:12px;font-weight:500;margin-bottom:4px;}
+.fc-body{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.fc-meta{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center;}
+.sig-row{display:flex;gap:16px;margin-top:16px;flex-wrap:wrap;}
+.sig-box{flex:1;min-width:140px;border-top:0.5px solid var(--color-border-secondary);padding-top:8px;}
+.sig-name{font-size:12px;font-weight:500;}.sig-role{font-size:11px;color:var(--color-text-secondary);}.sig-date{font-size:11px;color:var(--color-text-secondary);margin-top:2px;}
+.opinion-box{border-radius:var(--border-radius-md);padding:14px 16px;margin-bottom:1rem;text-align:center;}
+.ob-satisfactory{background:var(--color-background-success);}
+.ob-partial{background:var(--color-background-warning);}
+.ob-unsatisfactory{background:var(--color-background-danger);}
+.ob-label{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.ob-satisfactory .ob-label{color:var(--color-text-success);}
+.ob-partial .ob-label{color:var(--color-text-warning);}
+.ob-unsatisfactory .ob-label{color:var(--color-text-danger);}
+.ob-title{font-size:20px;font-weight:500;}
+.ob-satisfactory .ob-title{color:var(--color-text-success);}
+.ob-partial .ob-title{color:var(--color-text-warning);}
+.ob-unsatisfactory .ob-title{color:var(--color-text-danger);}
+.ob-body{font-size:11px;line-height:1.5;margin-top:4px;}
+.ob-satisfactory .ob-body{color:var(--color-text-success);}
+.ob-partial .ob-body{color:var(--color-text-warning);}
+.rating-chip{display:inline-flex;align-items:center;justify-content:center;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:500;}
+.rc-critical{background:var(--color-background-danger);color:var(--color-text-danger);}
+.rc-high{background:#FAEEDA;color:#854F0B;}
+.rc-medium{background:var(--color-background-warning);color:var(--color-text-warning);}
+.rc-low{background:var(--color-background-info);color:var(--color-text-info);}
+.rc-none{background:var(--color-background-success);color:var(--color-text-success);}
+.timeline{position:relative;padding-left:28px;}
+.timeline::before{content:'';position:absolute;left:9px;top:0;bottom:0;width:1px;background:var(--color-border-tertiary);}
+.tl-item{position:relative;margin-bottom:1.25rem;}
+.tl-dot{position:absolute;left:-28px;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;}
+.tl-dot.done{background:var(--color-text-success);border-color:var(--color-text-success);color:#fff;}
+.tl-dot.progress{background:var(--color-background-warning);border-color:var(--color-text-warning);color:var(--color-text-warning);}
+.tl-dot.planned{background:var(--color-background-primary);border-color:var(--color-border-secondary);color:var(--color-text-secondary);}
+.tl-when{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:3px;}
+.tl-title{font-size:12px;font-weight:500;margin-bottom:2px;}
+.tl-body{font-size:11px;color:var(--color-text-secondary);line-height:1.5;}
+.cov-cell{padding:4px 8px;border-radius:3px;font-size:10px;font-weight:500;text-align:center;}
+.cv-grc{background:#FAEEDA;color:#854F0B;}
+.cv-ia{background:var(--color-background-info);color:var(--color-text-info);}
+.cv-ea{background:var(--color-background-success);color:var(--color-text-success);}
+.cv-all{background:#F0EBF8;color:#3F2B7A;}
+.cv-none{background:var(--color-background-secondary);color:var(--color-text-secondary);}
+.report-section{border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1rem;}
+.rs-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:0.5px solid var(--color-border-tertiary);}
+.rs-num{font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-secondary);}
+.rs-title{font-size:13px;font-weight:500;}
+.rs-body{font-size:12px;line-height:1.6;color:var(--color-text-secondary);}
+</style>
+
+<h2 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Audit assurance and reporting — quarterly board GRC report, audit findings tracker, combined assurance map, audit opinion template, and annual audit reporting cycle — Divan Gerber Head of GRC</h2>
+
+<div>
+<div class="top-bar">
+  <div class="brand">
+    <div class="logo">DG</div>
+    <div>
+      <div class="bn">Audit assurance and reporting</div>
+      <div class="bsub">Board GRC report · Findings tracker · Combined assurance · Audit opinion · Annual cycle</div>
+    </div>
+  </div>
+  <div class="mr"><div class="mn">Divan Gerber</div><div class="mt">Head of GRC</div></div>
+</div>
+
+<div class="nav">
+  <div class="nt active" onclick="showAR('overview')">Overview</div>
+  <div class="nt" onclick="showAR('board-report')">Quarterly board report</div>
+  <div class="nt" onclick="showAR('findings')">Audit findings tracker</div>
+  <div class="nt" onclick="showAR('combined')">Combined assurance map</div>
+  <div class="nt" onclick="showAR('opinion')">Audit opinion template</div>
+  <div class="nt" onclick="showAR('cycle')">Annual audit cycle</div>
+  <div class="nt" onclick="showAR('quality')">Quality and standards</div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="ar-overview" class="pg active">
+  <div class="ph">
+    <div>
+      <div class="pt">Audit assurance and reporting</div>
+      <div class="ps">Integrated suite covering all assurance reporting deliverables · Owner: Divan Gerber + CAE · FY 2025 · King IV Principle 15 · IIA Standards compliant</div>
+    </div>
+    <span class="bdg bg2">6 reporting streams</span>
+  </div>
+  <div class="four">
+    <div class="met"><div class="ml">Board GRC reports issued</div><div class="mv">2</div><div class="md">Q1 and Q2 — on time</div></div>
+    <div class="met"><div class="ml">Open audit findings</div><div class="mv">4</div><div class="md dn">1 overdue — Jul 2025</div></div>
+    <div class="met"><div class="ml">Combined assurance coverage</div><div class="mv">87%</div><div class="md">Risk areas with ≥2 line coverage</div></div>
+    <div class="met"><div class="ml">Mgmt letter items open</div><div class="mv">0</div><div class="md up">FY2024 all closed</div></div>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">Assurance reporting deliverables — FY 2025</span></div>
+      <table class="tbl">
+        <thead><tr><th>Report</th><th>Audience</th><th>Frequency</th><th>Owner</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>Quarterly GRC Board report</td><td>ARC and Board</td><td>Quarterly</td><td>Divan Gerber</td><td><span class="bdg bs">Q2 issued Jul 2025</span></td></tr>
+          <tr><td>Internal audit findings tracker</td><td>ARC / management</td><td>Live + quarterly</td><td>CAE</td><td><span class="bdg bw">4 open — 1 overdue</span></td></tr>
+          <tr><td>Combined assurance report</td><td>ARC</td><td>Annual + quarterly update</td><td>Divan Gerber / CAE</td><td><span class="bdg bw">v1.0 developing</span></td></tr>
+          <tr><td>Internal audit opinion — per engagement</td><td>Management / ARC</td><td>Per audit engagement</td><td>CAE</td><td><span class="bdg bs">5 opinions issued FY25</span></td></tr>
+          <tr><td>Annual GRC programme report</td><td>Board</td><td>Annual — January</td><td>Divan Gerber</td><td><span class="bdg bn2">FY2025 — due Jan 2026</span></td></tr>
+          <tr><td>External audit management letter response</td><td>ARC / auditors</td><td>Annual post-audit</td><td>CFO / Divan Gerber</td><td><span class="bdg bs">FY2024 all closed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="card">
+      <div class="ch"><span class="ct">Assurance quality scorecard — FY 2025 H1</span></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Board reports issued on time</span><span style="font-family:var(--font-mono);">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Audit findings closed by agreed date</span><span style="font-family:var(--font-mono);">67%</span></div><div class="pbw"><div class="pb pba" style="width:67%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Combined assurance coverage — critical risks</span><span style="font-family:var(--font-mono);">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>ARC satisfaction with GRC reporting (FY2024 eval)</span><span style="font-family:var(--font-mono);">4.1/5</span></div><div class="pbw"><div class="pb pbg" style="width:82%;"></div></div></div>
+      <div><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Internal audit plan completion — FY2025</span><span style="font-family:var(--font-mono);">58%</span></div><div class="pbw"><div class="pb pba" style="width:58%;"></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUARTERLY BOARD REPORT -->
+<div id="ar-board-report" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Quarterly GRC board report — Q2 2025</div>
+      <div class="ps">Prepared by Divan Gerber · Presented to ARC and Board · July 2025 · Covers governance, risk, compliance, and regulatory developments for the quarter</div>
+    </div>
+    <span class="bdg bs">Q2 2025 — issued Jul 2025</span>
+  </div>
+
+  <div style="background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 16px;margin-bottom:1.25rem;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+    <div style="font-size:11px;color:var(--color-text-secondary);">Document structure — click any section number to view content</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <button onclick="toggleSection('s1')" style="font-size:11px;padding:4px 10px;">1 Executive summary</button>
+      <button onclick="toggleSection('s2')" style="font-size:11px;padding:4px 10px;">2 Risk register</button>
+      <button onclick="toggleSection('s3')" style="font-size:11px;padding:4px 10px;">3 Compliance status</button>
+      <button onclick="toggleSection('s4')" style="font-size:11px;padding:4px 10px;">4 Material events</button>
+      <button onclick="toggleSection('s5')" style="font-size:11px;padding:4px 10px;">5 ARC resolutions</button>
+    </div>
+  </div>
+
+  <div id="s1" class="report-section">
+    <div class="rs-header">
+      <div><div class="rs-num">Section 1</div><div class="rs-title">Executive summary and GRC health</div></div>
+      <span class="bdg bw">Overall: amber</span>
+    </div>
+    <div class="rs-body">
+      <p style="margin-bottom:10px;">The GRC programme entered Q3 2025 in an overall amber position. The compliance score improved by 3 percentage points from Q1 to reach 94%, driven by completion of FSCA quarterly obligations, continued AML programme improvements, and the successful close-out of the FSCA routine inspection (February 2025 — satisfactory outcome). No material regulatory breaches occurred during the quarter.</p>
+      <p style="margin-bottom:10px;">The amber rating is sustained by three intersecting concerns: (a) the cyber Incident Response Plan has exceeded the 18-month retesting threshold and is now a red KRI breach; (b) POPIA programme completion remains at 78% with four business unit impact assessments outstanding; and (c) the AML Analyst vacancy has placed the MLCO at 110% capacity. All three items have approved treatment plans with Q3 2025 target dates.</p>
+      <p>The technology pillar remains the programme's lowest-scoring area at 2.3/5. The GRC platform RFP will be issued to market in August 2025 and is the single highest-impact initiative available to the programme. The ARC's continued support for the R1.8M Board-approved capital budget is noted with appreciation.</p>
+    </div>
+  </div>
+
+  <div id="s2" class="report-section" style="display:none;">
+    <div class="rs-header">
+      <div><div class="rs-num">Section 2</div><div class="rs-title">Risk register — Q2 status</div></div>
+      <span class="bdg bn2">42 risks · 3 critical</span>
+    </div>
+    <div class="rs-body">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:14px;">
+        <div style="text-align:center;background:var(--color-background-danger);border-radius:var(--border-radius-md);padding:10px;">
+          <div style="font-size:22px;font-weight:500;color:var(--color-text-danger);font-family:var(--font-mono);">3</div>
+          <div style="font-size:10px;font-weight:500;color:var(--color-text-danger);text-transform:uppercase;letter-spacing:.06em;">Critical</div>
+        </div>
+        <div style="text-align:center;background:var(--color-background-warning);border-radius:var(--border-radius-md);padding:10px;">
+          <div style="font-size:22px;font-weight:500;color:var(--color-text-warning);font-family:var(--font-mono);">12</div>
+          <div style="font-size:10px;font-weight:500;color:var(--color-text-warning);text-transform:uppercase;letter-spacing:.06em;">High</div>
+        </div>
+        <div style="text-align:center;background:var(--color-background-info);border-radius:var(--border-radius-md);padding:10px;">
+          <div style="font-size:22px;font-weight:500;color:var(--color-text-info);font-family:var(--font-mono);">19</div>
+          <div style="font-size:10px;font-weight:500;color:var(--color-text-info);text-transform:uppercase;letter-spacing:.06em;">Medium</div>
+        </div>
+        <div style="text-align:center;background:var(--color-background-success);border-radius:var(--border-radius-md);padding:10px;">
+          <div style="font-size:22px;font-weight:500;color:var(--color-text-success);font-family:var(--font-mono);">8</div>
+          <div style="font-size:10px;font-weight:500;color:var(--color-text-success);text-transform:uppercase;letter-spacing:.06em;">Low</div>
+        </div>
+      </div>
+      <div class="fld"><div class="fl">R-002 — Cyber breach</div><div class="fv">Critical. IRP 18 months untested (red KRI). Treatment: IRP refresh and annual penetration testing from FY2026. IT Manager leading. Target 31 Jul 2025.</div></div>
+      <div class="fld"><div class="fl">R-003 — Third-party outsourcing</div><div class="fv">Critical. 3 critical supplier DDQs overdue. Treatment: enhanced DDQ rollout. Operations / GRC. Target 30 Sep 2025. 1 of 3 completed.</div></div>
+      <div class="fld"><div class="fl">R-001 — CISCA non-compliance</div><div class="fv">Critical. Driven by COFI Act transition uncertainty. Treatment: COFI preparedness workstream. Divan Gerber / Legal. FSCA survey response Aug 2025.</div></div>
+      <div class="fld"><div class="fl">Risk appetite position</div><div class="fv">Overall amber. No zero-tolerance categories breached. All critical risks within Group risk capacity. ARC concurred Q2 meeting.</div></div>
+    </div>
+  </div>
+
+  <div id="s3" class="report-section" style="display:none;">
+    <div class="rs-header">
+      <div><div class="rs-num">Section 3</div><div class="rs-title">Compliance status — all regulatory frameworks</div></div>
+      <span class="bdg bs">94% overall</span>
+    </div>
+    <div class="rs-body">
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>CISCA / FSCA</span><span style="font-family:var(--font-mono);">97%</span></div><div class="pbw"><div class="pb pbg" style="width:97%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Pension Funds Act</span><span style="font-family:var(--font-mono);">95%</span></div><div class="pbw"><div class="pb pbg" style="width:95%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>SARB prudential</span><span style="font-family:var(--font-mono);">100%</span></div><div class="pbw"><div class="pb pbg" style="width:100%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>FICA / AML</span><span style="font-family:var(--font-mono);">91%</span></div><div class="pbw"><div class="pb pba" style="width:91%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>Regulation 28</span><span style="font-family:var(--font-mono);">89%</span></div><div class="pbw"><div class="pb pba" style="width:89%;"></div></div></div>
+      <div style="margin-bottom:10px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;"><span>POPIA</span><span style="font-family:var(--font-mono);">78%</span></div><div class="pbw"><div class="pb pba" style="width:78%;"></div></div></div>
+      <div style="margin-top:12px;font-size:11px;color:var(--color-text-secondary);line-height:1.5;">All 12 regulatory submissions filed on time YTD. 3 STRs filed, all within 15-day deadline. 0 confirmed sanctions hits. FSCA February inspection — satisfactory. No material regulatory breaches in the period.</div>
+    </div>
+  </div>
+
+  <div id="s4" class="report-section" style="display:none;">
+    <div class="rs-header">
+      <div><div class="rs-num">Section 4</div><div class="rs-title">Material events — Q2 2025</div></div>
+      <span class="bdg bw">2 material events</span>
+    </div>
+    <div class="rs-body">
+      <div class="blk" style="margin-bottom:12px;">
+        <div class="bt2">RCF-2025-007 — CDD process breakdown (near miss)</div>
+        <div class="bb">Client T. Nkosi (former cabinet minister) onboarded without EDD due to three concurrent control failures. Detected by transaction monitoring 30 days post-onboarding. Account held. FIC voluntary disclosure filed (FIC/2025/VD/041). EDD completed. CEO approved continuation June 2025. Five of six remediation actions complete. CDD form v4.2 deployed, R1M system gate live, staff retrained. ARC is requested to note the near miss and resolution.</div>
+      </div>
+      <div class="blk">
+        <div class="bt2">Naledi Pieterse — CPD shortfall (2 hours)</div>
+        <div class="bb">Compliance Officer has a 2-hour shortfall against the 30-hour annual CPD requirement due 31 August 2025. FSCA-accredited webinar booked for 15 August 2025. No current impact on FSCA KI approval status. GRC monitoring completion and will update FSCA records within 5 business days of attendance.</div>
+      </div>
+    </div>
+  </div>
+
+  <div id="s5" class="report-section" style="display:none;">
+    <div class="rs-header">
+      <div><div class="rs-num">Section 5</div><div class="rs-title">Resolutions sought from the ARC</div></div>
+      <span class="bdg bg2">3 resolutions required</span>
+    </div>
+    <div class="rs-body">
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <div style="padding:10px 12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:3px;">Resolution 1 — RCF-2025-007 near miss</div>
+          <div style="font-size:11px;color:var(--color-text-danger);">The ARC is requested to note and accept the near miss classification, acknowledge receipt of the FIC voluntary disclosure, and endorse the corrective action plan. Proposed resolution: "The ARC notes RCF-2025-007, acknowledges the FIC voluntary disclosure (FIC/2025/VD/041), endorses the corrective action plan, and requests a final closure report at Q4 2025."</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--color-background-warning);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-warning);margin-bottom:3px;">Resolution 2 — GRC platform vendor selection authority</div>
+          <div style="font-size:11px;color:var(--color-text-warning);">The ARC is requested to delegate vendor selection authority to the CEO (with GRC and IT Manager recommendation) within the Board-approved R1.8M budget, without requiring a further Board meeting. This enables faster contract execution once RFP responses are evaluated (October 2025).</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--color-background-info);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-info);margin-bottom:3px;">Resolution 3 — FY 2026 internal audit plan pre-approval</div>
+          <div style="font-size:11px;color:var(--color-text-info);">The CAE requests early ARC endorsement of the proposed FY 2026 audit universe (12 areas) to enable co-sourcing engagement letters to be placed with Deloitte for cyber and POPIA engagements before year-end. Full audit plan will be tabled at the January 2026 ARC meeting.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sig-row" style="margin-top:1rem;">
+    <div class="sig-box"><div class="sig-name">Divan Gerber</div><div class="sig-role">Head of GRC — prepared</div><div class="sig-date">3 July 2025</div></div>
+    <div class="sig-box"><div class="sig-name">S. Dlamini</div><div class="sig-role">CEO — reviewed</div><div class="sig-date">5 July 2025</div></div>
+    <div class="sig-box"><div class="sig-name">Dr. N. Sithole</div><div class="sig-role">ARC Chair — received</div><div class="sig-date">7 July 2025</div></div>
+  </div>
+</div>
+
+<!-- AUDIT FINDINGS TRACKER -->
+<div id="ar-findings" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Audit findings tracker — FY 2025</div>
+      <div class="ps">All internal audit findings · Owner: CAE · Tracked by Divan Gerber · Reported to ARC quarterly until closed · 4 open · 1 overdue</div>
+    </div>
+    <span class="bdg bw">4 open · 1 overdue</span>
+  </div>
+
+  <div class="alrt ai">
+    <div class="abar"></div>
+    <div class="ac">
+      <div class="at">How the findings tracker operates</div>
+      <div class="ad">Every internal audit finding is logged here with its rating, agreed management response, named owner, and target completion date. The tracker is updated by the CAE within 5 business days of a finding being raised. Divan Gerber reviews the tracker monthly. The ARC receives a full tracker extract at each quarterly meeting. No finding may be self-declared closed without evidence of remediation — the CAE verifies closure independently. Overdue findings (past agreed target date) are automatically escalated to Divan Gerber and reported separately to the ARC Chair.</div>
+    </div>
+  </div>
+
+  <div class="finding-card fc-open">
+    <div class="fc-ref">AF-2025-01 · Internal audit · Cyber security review · April 2025</div>
+    <div class="fc-title">Cyber Incident Response Plan — 18 months since last test</div>
+    <div class="fc-body">The IRP was last tested via tabletop exercise in January 2024. The current version does not incorporate the POPIA 72-hour breach notification workflow or ransomware scenarios. Group policy requires annual testing. This is the most material open finding — a cyber incident occurring before the IRP is refreshed would expose the Group to unplanned operational and regulatory risk simultaneously.</div>
+    <div class="fc-meta">
+      <span class="rating-chip rc-high">High severity</span>
+      <span class="bdg bn2">Owner: IT Manager + Divan Gerber</span>
+      <span class="bdg bd">Was: Jun 2025</span>
+      <span class="bdg bd">Now: 31 Jul 2025 — overdue</span>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--color-text-secondary);">Management response: IRP refresh in progress. IT Manager confirms draft IRP v2.0 complete — sign-off and tabletop scheduled 25 July 2025. Divan Gerber to confirm closure with evidence by 31 July 2025.</div>
+  </div>
+
+  <div class="finding-card fc-progress">
+    <div class="fc-ref">AF-2025-04 · Internal audit · Third-party risk review · May 2025</div>
+    <div class="fc-title">Third-party DDQ gaps — 3 critical suppliers without current assessment</div>
+    <div class="fc-body">Three Tier 1 service providers (payroll bureau, cloud vendor A, cloud vendor B) have not been subject to a formal DDQ review in more than 24 months. Each processes material volumes of Group data or performs outsourced functions with regulatory significance. The absence of current DDQs means the Group cannot evidence adequate third-party oversight to FSCA if inspected.</div>
+    <div class="fc-meta">
+      <span class="rating-chip rc-medium">Medium severity</span>
+      <span class="bdg bn2">Owner: COO + GRC</span>
+      <span class="bdg bw">Target: 30 Sep 2025</span>
+      <span class="bdg bs">1 of 3 complete</span>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--color-text-secondary);">Management response: Enhanced DDQ rollout initiated. Payroll bureau DDQ completed June 2025. Cloud vendors A and B scheduled August and September 2025 respectively. New automated DDQ renewal calendar integrated into BP-06.</div>
+  </div>
+
+  <div class="finding-card fc-progress">
+    <div class="fc-ref">AF-2025-06 · Internal audit · POPIA programme review · June 2025</div>
+    <div class="fc-title">POPIA personal information impact assessments — 4 business units incomplete</div>
+    <div class="fc-body">Distribution, Operations, PF Admin, and IT have not completed Personal Information Impact Assessments. These four BUs collectively process the majority of the Group's sensitive personal information — including full client CDD records, pension fund member data (1,847+ members), and all Group IT system access logs. The Information Regulator has signalled increased enforcement activity. Incomplete PIIAs mean the Group cannot fully demonstrate POPIA compliance.</div>
+    <div class="fc-meta">
+      <span class="rating-chip rc-medium">Medium severity</span>
+      <span class="bdg bn2">Owner: Privacy Officer (Naledi Pieterse)</span>
+      <span class="bdg bw">Target: 31 Oct 2025</span>
+      <span class="bdg bw">43% complete (3/7 BUs)</span>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--color-text-secondary);">Management response: Privacy Officer commenced Distribution PIIA July 2025. Operations and PF Admin September target. IT October target (triggers cross-border assessment). Accelerated from original December 2025 deadline due to Information Regulator enforcement risk.</div>
+  </div>
+
+  <div class="finding-card fc-progress">
+    <div class="fc-ref">AF-2025-09 · Internal audit · FICA/AML programme review · March 2025</div>
+    <div class="fc-title">FICA annual training — 12% of staff outstanding</div>
+    <div class="fc-body">Approximately 14 staff members had not completed the annual FICA awareness training at the time of the audit. FICA s43 requires all staff of accountable institutions to receive appropriate AML training. Distribution had the highest gap rate at 21% — the highest-risk group given their direct client contact. Certificates held only in paper register rather than digital HR system for some Distribution staff.</div>
+    <div class="fc-meta">
+      <span class="rating-chip rc-low">Low severity</span>
+      <span class="bdg bn2">Owner: MLCO + HR</span>
+      <span class="bdg bw">Target: 31 Jul 2025</span>
+      <span class="bdg bw">88% complete — improving</span>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:var(--color-text-secondary);">Management response: MLCO training session held 15 July 2025. Line manager letters issued for outstanding staff. Paper register retired — HR system now sole record. MLCO monitoring weekly until target met.</div>
+  </div>
+</div>
+
+<!-- COMBINED ASSURANCE MAP -->
+<div id="ar-combined" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Combined assurance map</div>
+      <div class="ps">Coordinates all assurance providers · Eliminates duplication · Fills coverage gaps · Owner: Divan Gerber + CAE · ARC approved · King IV Principle 15</div>
+    </div>
+    <span class="bdg bw">v1.0 — developing</span>
+  </div>
+
+  <div class="card">
+    <div class="ch"><span class="ct">Assurance coverage by risk area — all providers</span></div>
+    <div style="overflow-x:auto;">
+      <table class="tbl" style="min-width:680px;">
+        <thead><tr><th>Risk area</th><th>Risk rating</th><th>1st line (MSA)</th><th>2nd line (GRC)</th><th>Internal audit</th><th>External audit</th><th>Regulator</th><th>Coverage rating</th></tr></thead>
+        <tbody>
+          <tr><td style="font-size:11px;font-weight:500;">CISCA / FSCA licence</td><td><span class="bdg bw">High</span></td><td><div class="cov-cell cv-grc">HOD quarterly</div></td><td><div class="cov-cell cv-grc">GRC monthly</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-none">Limited</div></td><td><div class="cov-cell cv-all">FSCA annual</div></td><td><span class="bdg bs">Strong</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">FICA / AML</td><td><span class="bdg bd">Critical</span></td><td><div class="cov-cell cv-grc">MLCO monthly</div></td><td><div class="cov-cell cv-grc">GRC continuous</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-none">None</div></td><td><div class="cov-cell cv-all">FIC ad hoc</div></td><td><span class="bdg bs">Strong</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Regulation 28 limits</td><td><span class="bdg bw">High</span></td><td><div class="cov-cell cv-grc">CIO daily</div></td><td><div class="cov-cell cv-grc">GRC daily</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-ea">EA — AFS</div></td><td><div class="cov-cell cv-all">FSCA quarterly</div></td><td><span class="bdg bs">Excellent</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Cyber security</td><td><span class="bdg bd">Critical</span></td><td><div class="cov-cell cv-grc">IT monthly</div></td><td><div class="cov-cell cv-grc">GRC limited</div></td><td><div class="cov-cell cv-ia">IA bi-annual</div></td><td><div class="cov-cell cv-ea">EA — ITGCs</div></td><td><div class="cov-cell cv-none">None</div></td><td><span class="bdg bw">Moderate gap</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">POPIA / privacy</td><td><span class="bdg bw">High</span></td><td><div class="cov-cell cv-grc">Partial MSA</div></td><td><div class="cov-cell cv-grc">GRC developing</div></td><td><div class="cov-cell cv-none">FY2026</div></td><td><div class="cov-cell cv-none">Limited</div></td><td><div class="cov-cell cv-all">IR ad hoc</div></td><td><span class="bdg bd">Gap — build</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Financial reporting</td><td><span class="bdg bw">High</span></td><td><div class="cov-cell cv-grc">Finance quarterly</div></td><td><div class="cov-cell cv-none">GRC limited</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-ea">Full audit</div></td><td><div class="cov-cell cv-all">SARB monthly</div></td><td><span class="bdg bs">Strong</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Pension fund (PFA)</td><td><span class="bdg bw">High</span></td><td><div class="cov-cell cv-grc">PF Admin quarterly</div></td><td><div class="cov-cell cv-grc">GRC quarterly</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-ea">PF AFS audit</div></td><td><div class="cov-cell cv-all">FSCA annual</div></td><td><span class="bdg bs">Strong</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Third-party risk</td><td><span class="bdg bd">Critical</span></td><td><div class="cov-cell cv-grc">COO annual</div></td><td><div class="cov-cell cv-grc">GRC annual</div></td><td><div class="cov-cell cv-ia">IA FY2025</div></td><td><div class="cov-cell cv-none">None</div></td><td><div class="cov-cell cv-none">None</div></td><td><span class="bdg bw">Moderate</span></td></tr>
+          <tr><td style="font-size:11px;font-weight:500;">Governance — King IV</td><td><span class="bdg bi">Medium</span></td><td><div class="cov-cell cv-grc">Board eval annual</div></td><td><div class="cov-cell cv-grc">GRC register</div></td><td><div class="cov-cell cv-ia">IA annual</div></td><td><div class="cov-cell cv-none">Limited</div></td><td><div class="cov-cell cv-all">FSCA periodic</div></td><td><span class="bdg bs">Strong</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;font-size:11px;">
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:3px;font-size:10px;" class="cov-cell cv-grc">GRC</span>Second-line</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:3px;font-size:10px;" class="cov-cell cv-ia">IA</span>Internal audit</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:3px;font-size:10px;" class="cov-cell cv-ea">EA</span>External audit</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:3px;font-size:10px;" class="cov-cell cv-all">REG</span>Regulator</span>
+      <span style="display:flex;align-items:center;gap:4px;"><span style="padding:1px 6px;border-radius:3px;font-size:10px;" class="cov-cell cv-none">None</span>No coverage</span>
+    </div>
+  </div>
+</div>
+
+<!-- AUDIT OPINION TEMPLATE -->
+<div id="ar-opinion" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Internal audit opinion template</div>
+      <div class="ps">Standard template for all internal audit engagement opinions · Owner: CAE · IIA Standards compliant · Used for all 12 audit areas in the universe · Ratings: satisfactory / partially effective / unsatisfactory</div>
+    </div>
+    <span class="bdg bs">Template current — IIA aligned</span>
+  </div>
+
+  <div class="card">
+    <div style="text-align:center;padding:1rem 0 1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);margin-bottom:1.25rem;">
+      <div style="font-size:10px;color:var(--color-text-secondary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Internal audit report</div>
+      <div style="font-size:16px;font-weight:500;margin-bottom:3px;">FICA / AML programme audit — illustrative opinion</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);">Audit period: Q1 FY 2025 · Report date: 28 March 2025 · Engagement ref: IA-2025-001</div>
+    </div>
+
+    <div class="sec">Audit opinion</div>
+    <div class="opinion-box ob-partial">
+      <div class="ob-label">Overall audit opinion</div>
+      <div class="ob-title">Partially effective</div>
+      <div class="ob-body">The AML programme is well-designed and largely operates as intended. One medium finding (CDD backlog) and one high finding (CDD form design gap) indicate that improvements are required to ensure consistent, first-time compliance across all onboarding channels. No critical findings were raised. Management has acknowledged all findings and committed to remediation within agreed timeframes.</div>
+    </div>
+
+    <div class="sec">Opinion rating scale — for ARC reference</div>
+    <div class="two" style="margin-bottom:1rem;">
+      <div>
+        <div style="padding:10px 12px;background:var(--color-background-success);border-radius:var(--border-radius-md);margin-bottom:8px;">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-success);margin-bottom:2px;">Satisfactory / effective</div>
+          <div style="font-size:11px;color:var(--color-text-success);">The control environment is adequate and operating effectively. No critical or high findings. Minor improvements may be recommended but do not indicate systemic control weakness.</div>
+        </div>
+        <div style="padding:10px 12px;background:var(--color-background-warning);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-warning);margin-bottom:2px;">Partially effective</div>
+          <div style="font-size:11px;color:var(--color-text-warning);">The control environment has identifiable weaknesses. One or more high findings exist. Controls are operating but with gaps that create material risk if not addressed. Management action is required within agreed timeframes.</div>
+        </div>
+      </div>
+      <div>
+        <div style="padding:10px 12px;background:var(--color-background-danger);border-radius:var(--border-radius-md);">
+          <div style="font-size:12px;font-weight:500;color:var(--color-text-danger);margin-bottom:2px;">Unsatisfactory / ineffective</div>
+          <div style="font-size:11px;color:var(--color-text-danger);">The control environment has significant weaknesses. One or more critical findings exist, or multiple high findings that together indicate a systemic breakdown. Immediate management action is required. ARC is notified immediately — not at the next quarterly meeting.</div>
+        </div>
+        <div style="margin-top:8px;padding:10px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary);">
+          <div style="font-size:11px;color:var(--color-text-secondary);line-height:1.5;">The opinion applies to the specific engagement scope and period. It does not constitute an opinion on the entire organisation's control environment. A series of satisfactory engagement opinions does not necessarily mean the overall combined assurance position is satisfactory.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">Finding severity scale</div>
+    <table class="tbl">
+      <thead><tr><th>Rating</th><th>Definition</th><th>Management response required</th><th>ARC notification</th></tr></thead>
+      <tbody>
+        <tr><td><span class="rating-chip rc-critical">Critical</span></td><td style="font-size:11px;">Fundamental control failure. Immediate threat to regulatory compliance, financial integrity, or fiduciary obligations. May constitute a reportable irregularity.</td><td style="font-size:11px;">Immediate — within 5 business days</td><td style="font-size:11px;">Immediately — not at next meeting</td></tr>
+        <tr><td><span class="rating-chip rc-high">High</span></td><td style="font-size:11px;">Significant control weakness. Material risk if not addressed. Requires formal management action plan with specific target dates and named owner.</td><td style="font-size:11px;">Within 10 business days</td><td style="font-size:11px;">At next ARC meeting (always reported)</td></tr>
+        <tr><td><span class="rating-chip rc-medium">Medium</span></td><td style="font-size:11px;">Control gap identified. Risk is manageable but improvement is required. Formal management response with target date required.</td><td style="font-size:11px;">Within 20 business days</td><td style="font-size:11px;">In quarterly ARC findings tracker</td></tr>
+        <tr><td><span class="rating-chip rc-low">Low</span></td><td style="font-size:11px;">Minor improvement opportunity. No material risk. Management may accept the finding and implement improvement at next convenient opportunity.</td><td style="font-size:11px;">Within 60 business days</td><td style="font-size:11px;">In ARC summary — no detailed reporting</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ANNUAL AUDIT CYCLE -->
+<div id="ar-cycle" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Annual audit and assurance reporting cycle</div>
+      <div class="ps">Full 12-month calendar of all assurance deliverables · Owner: Divan Gerber + CAE · Covers internal audit, external audit, regulatory, and GRC second-line reporting</div>
+    </div>
+    <span class="bdg bs">FY 2025 — on track</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">FY 2025 assurance reporting calendar</span></div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-when">January 2025</div>
+          <div class="tl-title">Annual GRC programme report — Board</div>
+          <div class="tl-body">Divan Gerber presented FY2024 comprehensive report. GRC charter reaffirmed. Internal audit charter reaffirmed. Annual risk appetite statement approved. FY2025 budget confirmed.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-when">February 2025</div>
+          <div class="tl-title">FSCA routine inspection and combined assurance plan</div>
+          <div class="tl-body">FSCA inspection satisfactory. Combined assurance plan presented to ARC. GRC and CAE aligned on FY2025 audit universe. External auditor reliance letter agreed.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-when">March — April 2025</div>
+          <div class="tl-title">Q1 Board GRC report + first IA opinions (FICA, cyber)</div>
+          <div class="tl-body">Q1 GRC report issued. IA-2025-001 (FICA/AML — partially effective) and IA-2025-002 (cyber — partially effective, AF-2025-01 raised) opinions issued.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-when">April — June 2025</div>
+          <div class="tl-title">External audit — financial statements and management letter</div>
+          <div class="tl-body">FY2024 annual financial statements and pension fund AFS audited. Unqualified opinions received. Management letter issued — 4 low findings. All findings accepted and remediation commenced.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot done">✓</div>
+          <div class="tl-when">July 2025</div>
+          <div class="tl-title">Q2 Board GRC report + IA opinions (Reg 28, POPIA, third-party)</div>
+          <div class="tl-body">Q2 GRC report issued. Three IA opinions: Reg 28 (satisfactory), POPIA (partially effective, AF-2025-06), third-party risk (partially effective, AF-2025-04).</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot progress">~</div>
+          <div class="tl-when">August — September 2025</div>
+          <div class="tl-title">Pension fund admin IA + GRC platform RFP</div>
+          <div class="tl-body">IA-2025-006 (pension fund admin) in progress — Q3 completion. GRC platform RFP issued August, evaluated September. COFI Act survey response due 31 August.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot planned">○</div>
+          <div class="tl-when">October 2025</div>
+          <div class="tl-title">Q3 Board GRC report + investment risk IA</div>
+          <div class="tl-body">Q3 GRC report. IA-2025-007 (investment and model risk). GRC platform vendor selection. Risk culture survey launched. Annual POPIA completion target.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot planned">○</div>
+          <div class="tl-when">November — December 2025</div>
+          <div class="tl-title">External audit commencement + management letter close-out</div>
+          <div class="tl-body">External auditors commence FY2025 financial statement fieldwork. All FY2024 management letter items confirmed closed. GRC platform vendor contract signed.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot planned">○</div>
+          <div class="tl-when">January 2026</div>
+          <div class="tl-title">Annual GRC programme report FY2025 — Board</div>
+          <div class="tl-body">Full-year programme review. Risk appetite statement for FY2026. Charter reaffirmation. GRC platform implementation plan presented. FY2026 audit universe approved.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Reporting cadence — who gets what and when</span></div>
+      <div class="sec">Board and ARC — formal assurance reporting</div>
+      <div class="fld"><div class="fl">Quarterly</div><div class="fv">GRC Board report (compliance scores, risk register, material events, ARC resolutions). Internal audit findings tracker extract. Combined assurance coverage update.</div></div>
+      <div class="fld"><div class="fl">Annual — January</div><div class="fv">Comprehensive GRC programme report (maturity, FY plan, budget). Risk appetite statement reaffirmation. Internal audit charter reaffirmation. GRC programme charter reaffirmation.</div></div>
+      <div class="fld"><div class="fl">Immediate</div><div class="fv">Any zero-tolerance category breach. Any critical audit finding. Any material regulatory breach or sanction. Any event requiring Board resolution outside of scheduled meeting cycle.</div></div>
+
+      <div class="sec">ExCo — management assurance reporting</div>
+      <div class="fld"><div class="fl">Monthly</div><div class="fv">One-page ExCo GRC dashboard (RAG status, top 3 actions, compliance scores, milestones). Regulatory submission tracker update.</div></div>
+      <div class="fld"><div class="fl">Quarterly</div><div class="fv">Individual risk owner reports — tailored per HOD. MSA feedback and challenge outcomes. Open audit finding status per BU.</div></div>
+
+      <div class="sec">External audit interface</div>
+      <div class="fld"><div class="fl">Planning</div><div class="fv">GRC provides external auditors with combined assurance plan, internal audit findings, and GRC monitoring results before external audit fieldwork commences.</div></div>
+      <div class="fld"><div class="fl">Fieldwork</div><div class="fv">GRC facilitates access to policies, procedures, compliance evidence, and control testing results. Single point of contact for all regulatory compliance queries from external auditors.</div></div>
+      <div class="fld"><div class="fl">Management letter</div><div class="fv">CFO and Divan Gerber co-author response within 30 days. ARC informed. Tracker updated. Remediation verified by Divan Gerber before closure declared.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- QUALITY AND STANDARDS -->
+<div id="ar-quality" class="pg">
+  <div class="ph">
+    <div>
+      <div class="pt">Quality assurance and reporting standards</div>
+      <div class="ps">Minimum standards for all assurance reports · IIA Standards · King IV Principle 15 · ARC-endorsed quality criteria · Divan Gerber reviews all GRC reports before issue</div>
+    </div>
+    <span class="bdg bs">IIA aligned</span>
+  </div>
+
+  <div class="two">
+    <div class="card">
+      <div class="ch"><span class="ct">GRC Board report — minimum quality standards</span></div>
+      <div class="blk"><div class="bt2">Timeliness</div><div class="bb">The quarterly GRC Board report must be submitted to the Board secretariat no later than 5 business days before the scheduled ARC meeting. Late submission without prior ARC Chair approval is a self-reported governance deficiency. Divan Gerber is personally accountable for timeliness.</div></div>
+      <div class="blk"><div class="bt2">Completeness</div><div class="bb">The report must cover: overall RAG status, risk register summary, compliance score by framework, material events in the period, open audit findings status, regulatory submission status, and ARC resolutions sought. No section may be omitted without ARC Chair agreement.</div></div>
+      <div class="blk"><div class="bt2">Independence and accuracy</div><div class="bb">The Board report reflects GRC's independent assessment of the programme's effectiveness. CEO review does not imply CEO approval of the content — the Board report is Divan Gerber's report, not management's. Any disagreement between GRC's assessment and management's view must be disclosed in the report.</div></div>
+      <div class="blk"><div class="bt2">Accessibility</div><div class="bb">The report is written for a Board audience — not a compliance audience. Technical regulatory terminology must be explained in plain language. Executive summary must be self-contained and readable in under 5 minutes. Appendices contain detail; the main report contains conclusions and decisions required.</div></div>
+
+      <div class="sec">Internal audit opinion — IIA quality standards</div>
+      <div class="fld"><div class="fl">Scope statement</div><div class="fv">Every engagement report must state precisely what was covered and what was excluded. Scope limitations must be disclosed to the ARC. An opinion cannot be issued on an area that was not audited.</div></div>
+      <div class="fld"><div class="fl">Evidence basis</div><div class="fv">Every finding must be supported by documented evidence retained in the working papers for a minimum of 5 years. The CAE cannot issue an opinion unsupported by work product.</div></div>
+      <div class="fld"><div class="fl">Management response</div><div class="fv">Management must respond in writing to every finding before the final report is issued. Disagreements between IA and management must be documented — not resolved by removing the finding.</div></div>
+      <div class="fld"><div class="fl">Distribution</div><div class="fv">Final audit reports distributed to: the relevant HOD, CEO, Divan Gerber (Head of GRC), and the ARC. No other distribution without CAE approval. Reports are confidential and not to be shared with third parties.</div></div>
+    </div>
+
+    <div class="card">
+      <div class="ch"><span class="ct">Reporting independence — Divan Gerber's obligations</span></div>
+      <div style="padding:12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md);margin-bottom:1rem;font-size:11px;color:var(--color-text-secondary);line-height:1.6;">
+        Divan Gerber's role as Head of GRC carries a fundamental independence obligation that runs alongside the administrative reporting line to the CEO. The following situations trigger mandatory escalation to the ARC Chair outside of the normal reporting cycle, regardless of what the CEO or ExCo may prefer.
+      </div>
+      <div class="fld"><div class="fl">If GRC assessment differs from management</div><div class="fv">Where Divan Gerber's risk or compliance assessment differs materially from management's position, both views are presented to the ARC with the basis for each. The Board decides — not management.</div></div>
+      <div class="fld"><div class="fl">If CEO requests report modification</div><div class="fv">Divan Gerber may correct factual errors in a Board report on management's request. Divan Gerber may not remove findings, soften ratings, or omit material events from a Board report at management's request. Any such request must be disclosed to the ARC Chair.</div></div>
+      <div class="fld"><div class="fl">If access is restricted</div><div class="fv">If any person restricts GRC's access to information, premises, or personnel necessary to perform programme obligations, Divan Gerber reports the restriction to the ARC Chair within 24 hours. This applies regardless of the seniority of the person restricting access.</div></div>
+      <div class="fld"><div class="fl">If a material issue is suppressed</div><div class="fv">If Divan Gerber becomes aware that a material compliance concern has been suppressed, concealed, or not disclosed to the ARC, Divan Gerber has an obligation to disclose it — regardless of instructions to the contrary. This protection is embedded in the GRC Programme Charter (clause 3.2) and the Group Whistle-blower Policy.</div></div>
+
+      <div class="sec">Quality assurance review — internal audit</div>
+      <div class="fld"><div class="fl">Annual self-assessment</div><div class="fv">The CAE completes an annual internal quality assessment confirming conformance with IIA Standards and the internal audit charter. Results presented to ARC in January each year.</div></div>
+      <div class="fld"><div class="fl">3-year external review</div><div class="fv">An independent external reviewer assesses conformance with IIA Standards every 3 years. Last review: FY2023. Next due: FY2026. Results communicated to ARC within 30 days of completion.</div></div>
+      <div class="fld"><div class="fl">GRC self-assessment (AU-05)</div><div class="fv">Divan Gerber completes the GRC function self-assessment (AU-05) quarterly, covering GRC's own effectiveness. Results presented to GRC Committee and ARC annually. Any "no" rating triggers immediate ARC escalation.</div></div>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function showAR(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nt').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ar-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+function toggleSection(id){
+  const el=document.getElementById(id);
+  el.style.display=el.style.display==='none'?'block':'none';
+}
+</script>
